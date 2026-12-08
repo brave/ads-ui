@@ -74,6 +74,18 @@ it("should fail if the campaign start date is in past", () => {
   );
 });
 
+it("should show the minimum lifetime budget in the validation error", () => {
+  const nextState = produce(validCampaign, (draft) => {
+    draft.budget = 250;
+  });
+
+  expect(() =>
+    CampaignSchema(prices).validateSync(nextState),
+  ).toThrowErrorMatchingInlineSnapshot(
+    `[ValidationError: Lifetime budget must be $500 or more]`,
+  );
+});
+
 describe("pricing tests", () => {
   it.each([
     { price: "6", format: CampaignFormat.PushNotification, billing: "cpm" },
