@@ -37,7 +37,7 @@ export const CampaignSchema = (prices: AdvertiserPrice[]) =>
       .required("Lifetime budget is required")
       .min(
         MIN_PER_CAMPAIGN,
-        "Lifetime budget must be $${MIN_PER_CAMPAIGN} or more",
+        `Lifetime budget must be $${MIN_PER_CAMPAIGN} or more`,
       )
       .when(["startAt", "endAt", "id"], ([startAt, endAt, id], schema) => {
         if (id !== undefined) return schema;
