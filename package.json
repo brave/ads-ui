@@ -66,7 +66,7 @@
     "eslint": "10.16.0",
     "eslint-config-prettier": "10.2.0",
     "husky": "9.1.7",
-    "knip": "6.54.0",
+    "knip": "6.55.0",
     "lint-staged": "17.7.0",
     "prettier": "3.10.2",
     "prettier-plugin-organize-imports": "4.3.0",
@@ -101,5 +101,5 @@
       "eslint --cache --no-warn-ignored"
     ]
   },
-  "packageManager": "pnpm@12.28.0"
+  "packageManager": "pnpm@12.29.0"
 }
