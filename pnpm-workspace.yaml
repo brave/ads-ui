@@ -2,8 +2,6 @@ allowBuilds:
   "@parcel/watcher": true
   esbuild: true
 
-auditConfig:
-  ignoreGhsas: [ ]
 blockExoticSubdeps: true
 minimumReleaseAge: 2880
 
@@ -25,6 +23,7 @@ overrides:
   picomatch@>=4.0.0 <4.0.4: ">=4.0.4"
   postcss@<8.5.10: "^8.5.10"
   rollup@>=4.0.0 <4.59.0: ">=4.59.0"
+  semver@>=7.0.0 <7.8.6: ^7.8.6
   source-map-js@>=1.0.0 <1.2.2: ^1.2.2
   tmp@<=0.2.3: ">=0.2.4"
   ws@>=8.0.0 <8.23.0: ^8.23.0
