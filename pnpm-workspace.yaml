@@ -1,6 +1,5 @@
 allowBuilds:
   "@parcel/watcher": true
-  esbuild: true
 
 blockExoticSubdeps: true
 minimumReleaseAge: 2880
