@@ -7,10 +7,10 @@
     "@apollo/client": "3.14.1",
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
-    "@fontsource/inter": "5.3.1",
+    "@fontsource/inter": "5.3.2",
     "@fontsource/mulish": "5.3.1",
     "@fontsource/poppins": "5.3.1",
-    "@graphql-typed-document-node/core": "3.2.0",
+    "@graphql-typed-document-node/core": "3.3.0",
     "@jonkoops/matomo-tracker-react": "0.7.0",
     "@mui/icons-material": "7.3.11",
     "@mui/material": "7.3.11",
@@ -22,12 +22,12 @@
     "graphql": "16.15.0",
     "highcharts": "12.6.2",
     "highcharts-react-official": "3.2.4",
-    "immer": "11.2.14",
+    "immer": "11.2.15",
     "lodash": "4.18.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-router-dom": "5.3.4",
-    "react-window": "2.5.5",
+    "react-window": "2.5.6",
     "swr": "2.5.1",
     "yup": "1.7.1"
   },
@@ -49,7 +49,7 @@
     "lint:fix": "eslint --fix src"
   },
   "devDependencies": {
-    "@eslint-react/eslint-plugin": "5.30.8",
+    "@eslint-react/eslint-plugin": "5.30.9",
     "@eslint/js": "10.0.1",
     "@graphql-codegen/cli": "8.0.0",
     "@graphql-codegen/client-preset": "7.0.1",
@@ -57,22 +57,22 @@
     "@graphql-eslint/eslint-plugin": "5.0.0",
     "@parcel/watcher": "2.6.0",
     "@types/lodash": "4.17.28",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@types/react-router-dom": "5.3.3",
     "@typescript/native": "npm:typescript@7.0.2",
     "@vitejs/plugin-basic-ssl": "2.3.0",
     "@vitejs/plugin-react": "6.3.1",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "husky": "9.1.7",
-    "knip": "6.54.0",
+    "knip": "6.56.2",
     "lint-staged": "17.7.0",
-    "prettier": "3.10.2",
+    "prettier": "3.10.3",
     "prettier-plugin-organize-imports": "4.3.0",
     "typescript": "npm:@typescript/typescript6@6.0.2",
-    "typescript-eslint": "8.75.0",
-    "vite": "8.4.2",
+    "typescript-eslint": "8.76.0",
+    "vite": "8.4.4",
     "vite-plugin-checker": "1.1.0",
     "vitest": "5.1.2"
   },
@@ -85,7 +85,7 @@
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "26.15.0",
+      "version": "26.15.1",
       "onFail": "download"
     }
   },
@@ -101,5 +101,5 @@
       "eslint --cache --no-warn-ignored"
     ]
   },
-  "packageManager": "pnpm@12.28.0"
+  "packageManager": "pnpm@12.30.1"
 }
