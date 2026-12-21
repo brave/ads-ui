@@ -1,9 +1,9 @@
 /* eslint-disable */
+import type { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-node/core';
 /** Internal type. DO NOT USE DIRECTLY. */
 type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 /** Internal type. DO NOT USE DIRECTLY. */
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
-import type { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-node/core';
 export enum AdSetState {
   Active = 'active',
   Draft = 'draft',
@@ -118,7 +118,8 @@ export enum BillingType {
   Cpc = 'cpc',
   Cpm = 'cpm',
   /** @deprecated Historic, no longer supported */
-  Cpsv = 'cpsv'
+  Cpsv = 'cpsv',
+  Fixed = 'fixed'
 }
 
 export enum CampaignFormat {
@@ -176,7 +177,6 @@ export type CreativeInput = {
   payloadInlineContent?: InlineContentPayloadInput | null | undefined;
   payloadNewTabPage?: NewTabPagePayloadInput | null | undefined;
   payloadNotification?: NotificationPayloadInput | null | undefined;
-  payloadPromotedContent?: PromotedContentPayloadInput | null | undefined;
   payloadRichNewTabPage?: RichNewTabPagePayloadInput | null | undefined;
   payloadSearch?: SearchPayloadInput | null | undefined;
   payloadSearchHomepage?: SearchHomepagePayloadInput | null | undefined;
@@ -255,6 +255,8 @@ export enum PaymentType {
 }
 
 export type PerformanceFilter = {
+  /** include metrics for all these ad sets */
+  adSetIds?: Array<string> | null | undefined;
   /** include metrics for all these advertisers' campaigns */
   advertiserIds?: Array<string> | null | undefined;
   /** include metrics for all these campaigns */
@@ -271,16 +273,6 @@ export type PerformanceFilter = {
   segment?: Array<string> | null | undefined;
   /** include metrics before this time (inclusive) */
   to?: string | null | undefined;
-};
-
-export type PromotedContentPayloadInput = {
-  category: string;
-  contentType: string;
-  description: string;
-  domain?: string | null | undefined;
-  feed: string;
-  ogImages: boolean;
-  title: string;
 };
 
 export type RichNewTabPagePayloadInput = {
@@ -327,6 +319,15 @@ export type UpdateCurrentUserInput = {
   fullName: string;
   password?: string | null | undefined;
 };
+
+export enum UserRole {
+  Admin = 'admin',
+  AdminReadOnly = 'admin_read_only',
+  Archived = 'archived',
+  RewardsSupport = 'rewards_support',
+  System = 'system',
+  User = 'user'
+}
 
 export type WallpaperInput = {
   focalPoint: FocalPointInput;
@@ -399,7 +400,7 @@ export type AdvertiserQueryVariables = Exact<{
 
 export type AdvertiserQuery = { advertiser: { id: string } | null };
 
-export type AdvertiserCampaignsFragment = { id: string, name: string, selfServiceManageCampaign: boolean, selfServiceSetPrice: boolean, campaigns: Array<{ id: string, name: string, state: CampaignState, dailyCap: number, priority: number, passThroughRate: number, pacingOverride: boolean, pacingStrategy: CampaignPacingStrategies, externalId: string | null, currency: string, budget: number, paymentType: PaymentType, createdAt: string, startAt: string, endAt: string, source: CampaignSource, type: CampaignType, format: CampaignFormat, dayProportion: number | null, brandedKeywords: Array<string> | null, adsManagerCurrentBalance: string, hasInProcessOrCompleteTransfer: boolean, advertiser: { id: string, name: string } }> };
+export type AdvertiserCampaignsFragment = { id: string, name: string, selfServiceManageCampaign: boolean, selfServiceSetPrice: boolean, campaigns: Array<{ id: string, name: string, state: CampaignState, dailyCap: number, priority: number, passThroughRate: number, pacingOverride: boolean, pacingStrategy: CampaignPacingStrategies, externalId: string | null, currency: string, budget: number, paymentType: PaymentType, createdAt: string, startAt: string, endAt: string, source: CampaignSource, type: CampaignType, format: CampaignFormat, dayProportion: number | null, brandedKeywords: Array<string>, adsManagerCurrentBalance: string, hasInProcessOrCompleteTransfer: boolean, advertiser: { id: string, name: string } }> };
 
 export type AdvertiserCampaignsQueryVariables = Exact<{
   id: string;
@@ -407,7 +408,7 @@ export type AdvertiserCampaignsQueryVariables = Exact<{
 }>;
 
 
-export type AdvertiserCampaignsQuery = { advertiserCampaigns: { id: string, name: string, selfServiceManageCampaign: boolean, selfServiceSetPrice: boolean, campaigns: Array<{ id: string, name: string, state: CampaignState, dailyCap: number, priority: number, passThroughRate: number, pacingOverride: boolean, pacingStrategy: CampaignPacingStrategies, externalId: string | null, currency: string, budget: number, paymentType: PaymentType, createdAt: string, startAt: string, endAt: string, source: CampaignSource, type: CampaignType, format: CampaignFormat, dayProportion: number | null, brandedKeywords: Array<string> | null, adsManagerCurrentBalance: string, hasInProcessOrCompleteTransfer: boolean, advertiser: { id: string, name: string } }> } | null };
+export type AdvertiserCampaignsQuery = { advertiserCampaigns: { id: string, name: string, selfServiceManageCampaign: boolean, selfServiceSetPrice: boolean, campaigns: Array<{ id: string, name: string, state: CampaignState, dailyCap: number, priority: number, passThroughRate: number, pacingOverride: boolean, pacingStrategy: CampaignPacingStrategies, externalId: string | null, currency: string, budget: number, paymentType: PaymentType, createdAt: string, startAt: string, endAt: string, source: CampaignSource, type: CampaignType, format: CampaignFormat, dayProportion: number | null, brandedKeywords: Array<string>, adsManagerCurrentBalance: string, hasInProcessOrCompleteTransfer: boolean, advertiser: { id: string, name: string } }> } | null };
 
 export type AdvertiserPriceFragment = { billingModelPrice: string, billingType: BillingType, format: CampaignFormat };
 
@@ -456,7 +457,7 @@ export type FetchAdSetMetricsForCampaignQuery = { performance: { values: Array<{
 
 export type CampaignFragment = { id: string, name: string, state: CampaignState, dailyCap: number, priority: number, passThroughRate: number, pacingOverride: boolean, pacingStrategy: CampaignPacingStrategies, externalId: string | null, currency: string, budget: number, spent: number, createdAt: string, startAt: string, endAt: string, source: CampaignSource, type: CampaignType, format: CampaignFormat, paymentType: PaymentType, dayProportion: number | null, stripePaymentId: string | null, hasPaymentIntent: boolean, dayPartings: Array<{ dow: string, startMinute: number, endMinute: number }>, geoTargets: Array<{ code: string, name: string }>, adSets: Array<{ id: string, price: string, createdAt: string, billingType: BillingType, name: string, totalMax: number, perDay: number, state: AdSetState, operatingSystems: Array<OperatingSystem>, segments: Array<{ code: string, name: string }>, conversion: { id: string, urlPattern: string, observationWindow: number } | null, ads: Array<{ id: string, state: string, creative: { id: string, createdAt: string, modifiedAt: string, name: string, state: CreativeState, type: { code: string }, payload: { notification: { body: string, title: string, targetUrl: string } | null, newTabPage: { logo: { imageUrl: string, alt: string, companyName: string, destinationUrl: string } | null, wallpapers: Array<{ imageUrl: string, focalPoint: { x: number, y: number } }> | null } | null, search: { body: string, title: string, targetUrl: string } | null, searchHomepage: { body: string, imageUrl: string, imageDarkModeUrl: string | null, targetUrl: string, title: string, ctaText: string } | null } } }> }>, advertiser: { id: string } };
 
-export type CampaignSummaryFragment = { id: string, name: string, state: CampaignState, dailyCap: number, priority: number, passThroughRate: number, pacingOverride: boolean, pacingStrategy: CampaignPacingStrategies, externalId: string | null, currency: string, budget: number, paymentType: PaymentType, createdAt: string, startAt: string, endAt: string, source: CampaignSource, type: CampaignType, format: CampaignFormat, dayProportion: number | null, brandedKeywords: Array<string> | null, adsManagerCurrentBalance: string, hasInProcessOrCompleteTransfer: boolean, advertiser: { id: string, name: string } };
+export type CampaignSummaryFragment = { id: string, name: string, state: CampaignState, dailyCap: number, priority: number, passThroughRate: number, pacingOverride: boolean, pacingStrategy: CampaignPacingStrategies, externalId: string | null, currency: string, budget: number, paymentType: PaymentType, createdAt: string, startAt: string, endAt: string, source: CampaignSource, type: CampaignType, format: CampaignFormat, dayProportion: number | null, brandedKeywords: Array<string>, adsManagerCurrentBalance: string, hasInProcessOrCompleteTransfer: boolean, advertiser: { id: string, name: string } };
 
 export type CampaignAdsFragment = { id: string, name: string, state: CampaignState, startAt: string, endAt: string, source: CampaignSource, currency: string, format: CampaignFormat, advertiser: { id: string }, adSets: Array<{ id: string, createdAt: string, name: string, state: AdSetState, billingType: BillingType, operatingSystems: Array<OperatingSystem>, segments: Array<{ code: string, name: string }>, conversion: { id: string } | null, ads: Array<{ id: string, state: string, creative: { id: string, createdAt: string, modifiedAt: string, name: string, state: CreativeState, type: { code: string }, payload: { notification: { body: string, title: string, targetUrl: string } | null, newTabPage: { logo: { imageUrl: string, alt: string, companyName: string, destinationUrl: string } | null, wallpapers: Array<{ imageUrl: string, focalPoint: { x: number, y: number } }> | null } | null, search: { body: string, title: string, targetUrl: string } | null, searchHomepage: { body: string, imageUrl: string, imageDarkModeUrl: string | null, targetUrl: string, title: string, ctaText: string } | null } } }> }> };
 
@@ -545,14 +546,14 @@ export type ValidateTargetUrlQueryVariables = Exact<{
 
 export type ValidateTargetUrlQuery = { validateTargetUrl: { isValid: boolean, redirects: Array<{ url: string, violations: Array<{ summary: string, detail: string }> }> } };
 
-export type UserFragment = { email: string, fullName: string, id: string, role: string };
+export type UserFragment = { email: string, fullName: string, id: string, role: UserRole };
 
 export type LoadUserQueryVariables = Exact<{
   id: string;
 }>;
 
 
-export type LoadUserQuery = { user: { email: string, fullName: string, id: string, role: string } };
+export type LoadUserQuery = { user: { email: string, fullName: string, id: string, role: UserRole } | null };
 
 export type CampaignAnalyticsQueryVariables = Exact<{
   filter: PerformanceFilter;
@@ -603,7 +604,7 @@ export type UpdateCurrentUserMutationVariables = Exact<{
 }>;
 
 
-export type UpdateCurrentUserMutation = { updateCurrentUser: { email: string, fullName: string, id: string, role: string } };
+export type UpdateCurrentUserMutation = { updateCurrentUser: { email: string, fullName: string, id: string, role: UserRole } };
 
 export type AdsManagerUpdateCampaignMutationVariables = Exact<{
   input: AdsManagerUpdateCampaignInput;
@@ -617,7 +618,7 @@ export type LoadCampaignSummaryQueryVariables = Exact<{
 }>;
 
 
-export type LoadCampaignSummaryQuery = { campaign: { id: string, name: string, state: CampaignState, dailyCap: number, priority: number, passThroughRate: number, pacingOverride: boolean, pacingStrategy: CampaignPacingStrategies, externalId: string | null, currency: string, budget: number, paymentType: PaymentType, createdAt: string, startAt: string, endAt: string, source: CampaignSource, type: CampaignType, format: CampaignFormat, dayProportion: number | null, brandedKeywords: Array<string> | null, adsManagerCurrentBalance: string, hasInProcessOrCompleteTransfer: boolean, advertiser: { id: string, name: string } } | null };
+export type LoadCampaignSummaryQuery = { campaign: { id: string, name: string, state: CampaignState, dailyCap: number, priority: number, passThroughRate: number, pacingOverride: boolean, pacingStrategy: CampaignPacingStrategies, externalId: string | null, currency: string, budget: number, paymentType: PaymentType, createdAt: string, startAt: string, endAt: string, source: CampaignSource, type: CampaignType, format: CampaignFormat, dayProportion: number | null, brandedKeywords: Array<string>, adsManagerCurrentBalance: string, hasInProcessOrCompleteTransfer: boolean, advertiser: { id: string, name: string } } | null };
 
 export type CreateSearchCampaignLandingPageListQueryVariables = Exact<{
   domain: string;
