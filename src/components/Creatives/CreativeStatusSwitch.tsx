@@ -63,7 +63,7 @@ export function CreativeStatusSwitch({ creative }: Props) {
     },
   );
   const [campaigns, { loading }] = useLazyQuery(CampaignsForCreativeDocument, {
-    variables: { creativeId: creative.id, advertiserId: advertiser.id },
+    variables: { creativeId: creative.id },
   });
 
   if (input.state !== "active" && input.state !== "paused") {
@@ -80,11 +80,11 @@ export function CreativeStatusSwitch({ creative }: Props) {
           setCreativeState(theState);
           campaigns({
             onCompleted(data) {
-              const campaigns = data.creativeCampaigns.filter(
+              const campaigns = (data.creative?.campaigns ?? []).filter(
                 (c) => !isReviewableState(c.state),
               );
               if (campaigns.length > 1) {
-                setRelatedCampaigns(_.uniqBy(campaigns, "id"));
+                setRelatedCampaigns(campaigns);
               } else {
                 update({
                   variables: {

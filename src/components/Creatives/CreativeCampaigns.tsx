@@ -11,7 +11,6 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
-import _ from "lodash";
 import { Link as RouterLink } from "react-router-dom";
 
 interface Props {
@@ -21,7 +20,7 @@ interface Props {
 }
 
 export default function CreativeCampaigns({ data, error, loading }: Props) {
-  if (loading || !data || !data.creativeCampaigns) {
+  if (loading || !data?.creative) {
     return null;
   }
 
@@ -34,7 +33,7 @@ export default function CreativeCampaigns({ data, error, loading }: Props) {
     );
   }
 
-  const campaigns = _.uniqBy(data.creativeCampaigns, "id");
+  const campaigns = data.creative.campaigns;
   return (
     <CardContainer header={<>Campaigns</>}>
       <Table>
