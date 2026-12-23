@@ -1,4 +1,3 @@
-import { useAdvertiser } from "@/auth/hooks/queries/useAdvertiser";
 import { SubmitPanel } from "@/components/Button/SubmitPanel";
 import { CardContainer } from "@/components/Card/CardContainer";
 import CreativeCampaigns from "@/components/Creatives/CreativeCampaigns";
@@ -27,7 +26,6 @@ interface Params {
 }
 
 export function CreativeForm() {
-  const { advertiser } = useAdvertiser();
   const { id } = useParams<Params>();
   const isNew = id === "new";
   useTrackMatomoPageView({
@@ -42,7 +40,7 @@ export function CreativeForm() {
     loading: cLoading,
     error: cError,
   } = useQuery(CampaignsForCreativeDocument, {
-    variables: { creativeId: id, advertiserId: advertiser.id },
+    variables: { creativeId: id },
     skip: id === "new",
   });
 
@@ -97,7 +95,7 @@ export function CreativeForm() {
 
                 <SubmitPanel
                   isCreate={isNew}
-                  {...dialogProps(values, campaigns?.creativeCampaigns)}
+                  {...dialogProps(values, campaigns?.creative?.campaigns)}
                 />
               </Box>
             </Form>
@@ -120,12 +118,11 @@ const CreativeTypeSpecificFields = ({
 
 const dialogProps = (
   creative: CreativeInput,
-  creativeCampaigns?: Partial<CampaignFragment>[],
+  campaigns: Partial<CampaignFragment>[] = [],
 ) => {
-  if (_.isEmpty(creativeCampaigns)) {
+  if (_.isEmpty(campaigns)) {
     return { useDialog: false };
   }
-  const campaigns = creativeCampaigns ?? [];
   const campaignLength = campaigns.length;
 
   let message =
