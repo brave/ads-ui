@@ -221,14 +221,14 @@ importers:
         specifier: 11.14.1
         version: 11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)
       '@fontsource/inter':
-        specifier: 5.3.1
-        version: 5.3.1
+        specifier: 6.0.0
+        version: 6.0.0
       '@fontsource/mulish':
-        specifier: 5.3.1
-        version: 5.3.1
+        specifier: 6.0.0
+        version: 6.0.0
       '@fontsource/poppins':
-        specifier: 5.3.1
-        version: 5.3.1
+        specifier: 6.0.0
+        version: 6.0.0
       '@graphql-typed-document-node/core':
         specifier: 3.2.0
         version: 3.2.0(graphql@16.15.0)
@@ -699,14 +699,14 @@ packages:
   '@fastify/busboy@3.2.2':
     resolution: {integrity: sha512-yXSS27qPExaXeuLvMRMXOLtpipzfQYNjG3FkunDWKGfMYjKuhFXko9CVzqxm8jcF+lmtS9Fd89QNdh9XDjnbNg==}
 
-  '@fontsource/inter@5.3.1':
-    resolution: {integrity: sha512-RaUCOltVCcHt10SO6RK5+93r+TfQkvgqZNetztdxEfEwb/+nLNGrDryDKg3giaDv5w5b9jL3WGFh4PIBUHhRHw==}
+  '@fontsource/inter@6.0.0':
+    resolution: {integrity: sha512-Czbu4oqh7nsu/uczFIfuTZue8ErqDNBOeIAb88RxiXkmVIEI2SHxWH/aIMO0XXqKx8FNDvLBAoA6pEgJjMILDw==}
 
-  '@fontsource/mulish@5.3.1':
-    resolution: {integrity: sha512-W8ZrGEzA0bb7WtdX4yG0lP5cWj+6dpmqLwEB0ScQfWrSP8Dbc8tHak0fGWIgNnTnBrMcRckIelhszUKJPvv0gQ==}
+  '@fontsource/mulish@6.0.0':
+    resolution: {integrity: sha512-fCZckmhTv4PnJpQnkzJ0ng4291Lv+UeKTe1CYyY18BSONuBN6IqYWUOTPvEVZ3d+F35EjWeGTuk/aFL91Wjspg==}
 
-  '@fontsource/poppins@5.3.1':
-    resolution: {integrity: sha512-sH7ktN6Hs8VatX6SgvQCVDXk3HonZZNMPhjJT3PaY/4qhzDWKDcqydQG/550sqbjiSLrEqHTsr0EnAT+zcgq/A==}
+  '@fontsource/poppins@6.0.0':
+    resolution: {integrity: sha512-H1aENz9cCd0b5L5S/wFGo7/kyFzX0JpJ4jwjw3xpVstzbIKjnpgZ4oRmVx0ALn57+0OvrHq+0zf4e14ZiCO9TA==}
 
   '@graphql-codegen/add@8.0.0':
     resolution: {integrity: sha512-V6P890QPPvafeKM+uU+3u4NAqpGmtcWE5tHYl7KPjvlUKul4g5Ou4uKvTrlVchM3aR2E4LgX4dR7K9lPxDJntQ==}
@@ -4329,11 +4329,11 @@ snapshots:
 
   '@fastify/busboy@3.2.2': {}
 
-  '@fontsource/inter@5.3.1': {}
+  '@fontsource/inter@6.0.0': {}
 
-  '@fontsource/mulish@5.3.1': {}
+  '@fontsource/mulish@6.0.0': {}
 
-  '@fontsource/poppins@5.3.1': {}
+  '@fontsource/poppins@6.0.0': {}
 
   '@graphql-codegen/add@8.0.0(graphql@16.15.0)':
     dependencies:
