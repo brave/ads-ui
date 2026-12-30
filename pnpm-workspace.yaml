@@ -16,7 +16,7 @@ overrides:
   immutable@^5: ^5.1.8
   js-yaml@>=4.0.0 <4.3.2: ^4.3.2
   micromatch@<4.0.8: ">=4.0.8"
-  minimatch@<11.0.10: ^11.0.10
+  minimatch@<11.0.25: ^11.0.25
   path-to-regexp@>=0.2.0 <1.9.0: ^1.9.0
   picomatch@<2.3.2: ">=2.3.2"
   picomatch@>=4.0.0 <4.0.4: ">=4.0.4"
