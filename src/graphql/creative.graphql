@@ -66,11 +66,14 @@ query LoadCreative($id: String!) {
   }
 }
 
-query CampaignsForCreative($creativeId: String!, $advertiserId: String!) {
-  creativeCampaigns(creativeId: $creativeId, advertiserId: $advertiserId) {
+query CampaignsForCreative($creativeId: String!) {
+  creative(id: $creativeId) {
     id
-    name
-    state
-    format
+    campaigns {
+      id
+      name
+      state
+      format
+    }
   }
 }

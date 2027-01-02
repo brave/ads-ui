@@ -78,13 +78,8 @@ jobs:
                     stackEntry {
                       position
                       stack {
+                        number
                         size
-                        entries(first: 1) {
-                          nodes {
-                            position
-                            pullRequest { url }
-                          }
-                        }
                       }
                     }
                     closingIssuesReferences(first: 20) {
@@ -206,19 +201,15 @@ jobs:
             // also routinely span releases, so the position is worth stating.
             function describeStack(pr) {
               const position = pr.stackEntry?.position;
-              const size = pr.stackEntry?.stack?.size;
+              const stack = pr.stackEntry?.stack;
 
               // a one branch stack is real, but `1/1` says nothing
-              if (!position || !size || size < 2) return undefined;
-
-              const first = pr.stackEntry.stack.entries.nodes[0];
+              if (!position || !stack || stack.size < 2) return undefined;
 
               return {
                 position,
-                size,
-                // the stack itself has no page to link to, so point at the branch
-                // it starts from, and link nothing if that isn't what came back
-                url: first?.position === 1 ? first.pullRequest?.url : undefined,
+                size: stack.size,
+                url: `${context.serverUrl}/${thisRepo}/stack/${stack.number}`,
               };
             }
 
@@ -322,12 +313,9 @@ jobs:
                 : `${description.oid.slice(0, 9)} ${description.heading}`;
 
               const stack = description.stack;
-              const label = stack ? `stack: ${stack.position}/${stack.size}` : "";
-              const marker = !stack
-                ? ""
-                : stack.url
-                  ? ` ([${label}](${stack.url}))`
-                  : ` (${label})`;
+              const marker = stack
+                ? ` ([stack: ${stack.position}/${stack.size}](${stack.url}))`
+                : "";
 
               return [
                 `- ${title}${author ? ` (${author})` : ""}${marker}`,
